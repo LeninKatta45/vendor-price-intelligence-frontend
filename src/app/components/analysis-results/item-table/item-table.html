@@ -1,0 +1,57 @@
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th class="text-right">Vendor Price</th>
+                <th class="text-right">Market Price</th>
+                <th class="text-right">Savings</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of items">
+                <td class="item-name">
+                    {{ item.item_name }}
+                    <div class="item-reason">{{ item.reasoning }}</div>
+                </td>
+                <td class="text-right">₹{{ item.vendor_price | number:'1.0-0' }}</td>
+                <td class="text-right">
+                    <div *ngIf="item.market_price > 0" class="market-price-wrapper" [matMenuTriggerFor]="sourceMenu"
+                        [matMenuTriggerData]="{links: item.source_links}">
+                        <span class="price-text">₹{{ item.market_price | number:'1.0-0' }}</span>
+
+                    </div>
+                    <span *ngIf="item.market_price === 0" class="text-muted">-</span>
+                </td>
+                <td class="text-right">
+                    <span *ngIf="item.savings_potential > 0" class="savings-positive">+₹{{ item.savings_potential |
+                        number:'1.0-0' }}</span>
+                    <span *ngIf="item.savings_potential === 0" class="text-muted">-</span>
+                </td>
+                <td>
+                    <span class="status-pill" [ngClass]="getStatusClass(item.status)">
+                        {{ item.status }}
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<mat-menu #sourceMenu="matMenu">
+    <ng-template matMenuContent let-links="links">
+        <div class="px-4 py-2 text-xs font-bold text-gray-500 border-b">
+            VERIFIED SOURCES
+        </div>
+
+        <button mat-menu-item *ngFor="let link of links; let i = index" (click)="openLink(link)">
+
+            <span>View Source {{i + 1}}</span>
+        </button>
+
+        <div *ngIf="!links || links.length === 0" class="px-4 py-2 text-sm text-gray-500">
+            No direct links available.
+        </div>
+    </ng-template>
+</mat-menu>

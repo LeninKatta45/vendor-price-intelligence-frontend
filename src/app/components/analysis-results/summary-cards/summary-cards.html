@@ -1,0 +1,22 @@
+<div class="cards-grid">
+    <!-- Card 1: Vendor Info -->
+    <div class="card">
+        <div class="card-label">Vendor</div>
+        <div class="card-value">{{ data.extraction.vendor_name }}</div>
+        <div class="card-sub">{{ data.extraction.invoice_date || 'Date Unknown' }}</div>
+    </div>
+
+    <!-- Card 2: Total Spend -->
+    <div class="card">
+        <div class="card-label">Total Spend</div>
+        <div class="card-value">₹{{ totalSpend | number:'1.0-0' }}</div>
+        <div class="card-sub">{{ data.extraction.items.length }} Items</div>
+    </div>
+
+    <!-- Card 3: The Money Shot -->
+    <div class="card savings-card">
+        <div class="card-label">Potential Savings</div>
+        <div class="card-value highlight">₹{{ totalSavings | number:'1.0-0' }}</div>
+        <div class="card-sub">Identified by AI</div>
+    </div>
+</div>

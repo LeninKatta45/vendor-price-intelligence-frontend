@@ -1,0 +1,23 @@
+<div class="negotiation-card">
+    <div class="card-header">
+        <h3>AI Negotiation Strategy</h3>
+        <button class="btn-copy" (click)="copyToClipboard()" [class.copied]="copied">
+            <span *ngIf="!copied">Copy Email</span>
+            <span *ngIf="copied">Copied!</span>
+        </button>
+    </div>
+
+    <div class="email-editor">
+        <div class="email-header">
+            <div class="email-label">To:</div>
+            <div class="email-value">Vendor Contact</div>
+        </div>
+        <div class="email-header">
+            <div class="email-label">Subject:</div>
+            <div class="email-value">Pricing Discussion - Invoice Review</div>
+        </div>
+        <div class="email-body">
+            {{ strategy.email_draft }}
+        </div>
+    </div>
+</div>

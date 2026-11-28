@@ -1,0 +1,19 @@
+<div class="results-container">
+    <!-- Top Row: Summary Cards -->
+    <app-summary-cards [data]="data"></app-summary-cards>
+
+    <!-- Split Layout -->
+    <div class="split-grid">
+        <!-- Left Column: Line Items -->
+        <div class="grid-col">
+            <h2 class="section-title">Line Item Analysis</h2>
+            <app-item-table [items]="data.strategy?.verdicts || []"></app-item-table>
+        </div>
+
+        <!-- Right Column: Negotiation Strategy -->
+        <div class="grid-col">
+            <h2 class="section-title">Action Plan</h2>
+            <app-negotiation-card *ngIf="data.strategy" [strategy]="data.strategy"></app-negotiation-card>
+        </div>
+    </div>
+</div>
